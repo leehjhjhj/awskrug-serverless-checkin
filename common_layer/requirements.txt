@@ -1,5 +1,17 @@
-boto3
-sqlalchemy>=2.0.0
-psycopg2-binary>=2.9.9
-psycopg[binary]
-aurora-dsql-sqlalchemy
+# 2026-06-25 마지막 운영 배포 시점 버전으로 고정 (uv pip compile --exclude-newer 2026-06-25T07:28:42Z --python-version 3.11)
+# 원래 목록: boto3 sqlalchemy>=2.0.0 psycopg2-binary>=2.9.9 psycopg[binary] aurora-dsql-sqlalchemy 
+aurora-dsql-python-connector==0.2.7
+aurora-dsql-sqlalchemy==1.1.3
+boto3==1.43.36
+botocore==1.43.36
+greenlet==3.2.5  # 3.3+는 manylinux2014 wheel이 없어 레이어 빌드(Makefile --platform manylinux2014)가 실패한다
+jmespath==1.1.0
+psycopg==3.3.4
+psycopg-binary==3.3.4
+psycopg2-binary==2.9.12
+python-dateutil==2.9.0.post0
+s3transfer==0.19.0
+six==1.17.0
+sqlalchemy==2.0.51
+typing-extensions==4.15.0
+urllib3==2.7.0
