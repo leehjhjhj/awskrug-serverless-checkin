@@ -256,66 +256,6 @@ Resources:
             StartingPosition: LATEST
             BatchSize: 5
 
-  EventFunction:
-    Type: AWS::Serverless::Function
-    Properties:
-      FunctionName: !Sub "${NowEnvironment}-event-handler"
-      CodeUri: event_handler/
-      Handler: app.lambda_handler
-      Runtime: python3.11
-      Architectures:
-        - x86_64
-      Policies:
-        - AWSLambdaBasicExecutionRole
-        - AmazonSSMReadOnlyAccess
-        - Statement:
-          - Effect: Allow
-            Action:
-              - dsql:*
-            Resource: '*'
-        - S3CrudPolicy:
-            BucketName: !Sub '{{resolve:ssm:/${NowEnvironment}/qr-s3}}'
-      Environment:
-        Variables:
-          TZ: Asia/Seoul
-          ENV: !Sub ${NowEnvironment}
-          CLIENT_URL: !Sub '{{resolve:ssm:/${NowEnvironment}/client-url}}'
-          QR_S3_BUCKET_NAME: !Sub '{{resolve:ssm:/${NowEnvironment}/qr-s3}}'
-          SMTP_USERNAME: !Sub '{{resolve:ssm:/${NowEnvironment}/smtp-username}}'
-          SMTP_PASSWORD: !Sub '{{resolve:ssm:/${NowEnvironment}/smtp-password}}'
-          SALT: !Sub '{{resolve:ssm:/${NowEnvironment}/salt}}'
-          CLUSTER_ARN: !Sub '{{resolve:ssm:/${NowEnvironment}/cluster-arn}}'
-          CLUSTER_ENDPOINT: !Sub '{{resolve:ssm:/${NowEnvironment}/cluster-endpoint}}'
-          DB_USER: !Sub '{{resolve:ssm:/${NowEnvironment}/db-user}}'
-          DB_NAME: !Sub '{{resolve:ssm:/${NowEnvironment}/db-name}}'
-          REGION: !Sub '{{resolve:ssm:/${NowEnvironment}/region}}'
-      Events:
-        ApiEvent:
-          Type: Api
-          Properties:
-            Path: /event
-            Method: POST
-            RestApiId: !Ref ApiGateway
-        EventListEvent:
-          Type: Api
-          Properties:
-            Path: /event
-            Method: GET
-            RestApiId: !Ref ApiGateway
-        EventUpdateEvent:
-          Type: Api
-          Properties:
-            Path: /event
-            Method: PUT
-            RestApiId: !Ref ApiGateway
-        EventDeleteEvent:
-          Type: Api
-          Properties:
-            Path: /event
-            Method: DELETE
-            RestApiId: !Ref ApiGateway
-      Layers:
-        - !Ref CommonLayer
 Outputs:
   CommonLayer:
     Description: CommonLayer Lambda Layer ARN

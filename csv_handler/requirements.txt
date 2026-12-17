@@ -1,1 +1,4 @@
-openpyxl
+# 2026-06-25 마지막 운영 배포 시점 버전으로 고정 (uv pip compile --exclude-newer 2026-06-25T07:28:42Z --python-version 3.11)
+# 원래 목록: openpyxl 
+et-xmlfile==2.0.0
+openpyxl==3.1.5
