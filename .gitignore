@@ -255,3 +255,6 @@ web/config.js
 /transaction_manager.py
 /parameter_store.py
 /exceptions
+
+# Frontend
+admin_sunny/package-lock.json
